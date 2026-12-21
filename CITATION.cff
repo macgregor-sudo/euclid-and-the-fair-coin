@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this Lean 4 companion to Robert R. MacGregor’s paper
+  “On Euclid, a fair coin, and the five solids” as software.
+  The paper is Hexagon 2612.05400v1 (https://hexagonmath.org/abs/2612.05400v1).
+title: "On Euclid, a fair coin, and the five solids — Lean 4 formalization"
+type: software
+authors:
+  - family-names: MacGregor
+    given-names: Robert R.
+    orcid: https://orcid.org/0009-0003-1734-8054
+license: Apache-2.0
+repository-code: https://github.com/macgregor-sudo/euclid-and-the-fair-coin
+version: "1.0.0"
+abstract: >-
+  Suppose that the mean chance of yes under a fair choice of chord endpoint
+  depends only on the midpoint. With axial symmetry and certainty at the
+  poles this fixes the chance of yes. When copies share a single draw, a
+  record can change probability before any record excludes
+  the finite source. This package compares the two counts for regular
+  polygons, the five regular solids and the nine Hesse rays.

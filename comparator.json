@@ -1,0 +1,19 @@
+{
+  "challenge_module": "EuclidCoin.Challenge",
+  "solution_module": "EuclidCoin.Solution",
+  "theorem_names": [
+    "Challenge.EuclidCoin.two_chances",
+    "Challenge.EuclidCoin.edge_order",
+    "Challenge.EuclidCoin.polygon",
+    "Challenge.EuclidCoin.sphere",
+    "Challenge.EuclidCoin.one_vertex",
+    "Challenge.EuclidCoin.five_solids",
+    "Challenge.EuclidCoin.hesse"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

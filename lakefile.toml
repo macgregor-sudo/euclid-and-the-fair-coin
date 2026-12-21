@@ -1,0 +1,23 @@
+name = "euclid_and_the_fair_coin"
+version = "1.0.0"
+description = "A chord rule for binary tests, the five regular solids and the Hesse rays. How many copies change a probability or rule out every point?"
+defaultTargets = ["FairCoin", "EuclidCoin"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "FairCoin"
+srcDir = "src"
+globs = ["FairCoin.+"]
+
+[[lean_lib]]
+name = "EuclidCoin"
+srcDir = "src"
+globs = ["EuclidCoin.+"]

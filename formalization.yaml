@@ -1,0 +1,137 @@
+version: v0.4
+project:
+  name: "On Euclid, a fair coin, and the five solids"
+  description: |-
+    A fair coin chooses an endpoint of a chord of the unit sphere. For a fixed test, suppose the chance of yes averaged over the toss depends only on the midpoint. With axial symmetry and certainty at the two poles, the chance at a point is its fractional reading along the diameter, without any continuity assumption. Across an edge the chance of no is the squared edge length in diameters. These chances decrease in Euclid’s order of construction.
+
+    A source chooses a point once. Given that point, separate tests on its copies answer independently in directions fixed in advance. For equally likely vertices of a regular n-gon on a great circle, n ≥ 3, the first record whose probability differs from the uniform circle needs n copies. One such record rules out every vertex.
+
+    For N ≥ 3 distinct points of positive weight on the sphere, a record of length at most N − 1 differs in probability from the uniform sphere, while exclusion takes N. For equally likely vertices with transitive symmetry preserving scalar products, agreement on every record of length k is equivalent to probability 1/(k+1) that all k tests at one vertex answer yes. The first change comes at three copies for the tetrahedron, four for the octahedron and cube, and six for the icosahedron and dodecahedron.
+
+    The nine equally likely Hesse rays match a uniform pure qutrit through two copies. Three tests at the defining basis rays all answer yes with probability zero against 1/60.
+
+    The seven comparisons are stated in the README. The library also gives the sharp three-copy probabilities for accepting a uniform pure state while excluding all nine rays, 1/10 for separable effects and 1/5 for joint measurements.
+  authors:
+    - name: "Robert R. MacGregor"
+      orcid: "0009-0003-1734-8054"
+  responsible_maintainers: ["Robert R. MacGregor"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.MG, math.CO, quant-ph]
+  msc2020: ['51M20', '60D05', '05B30', '81P15']
+sources:
+  - type: paper
+    title: "On Euclid, a fair coin, and the five solids"
+    authors: ["Robert R. MacGregor"]
+    relationship: formalizes
+    id: "https://hexagonmath.org/abs/2612.05400v1"
+    location: "Theorems 2.6, 3.4, 5.4, 6.4 and 7.3 and Example 8.3"
+    note: "The two clauses of Theorem 5.4 have separate declarations. The README also gives the continuous numbering of these statements."
+  - type: book
+    title: "The Thirteen Books of Euclid’s Elements"
+    authors: ["Euclid"]
+    relationship: background
+    location: "Translation by T. L. Heath, Cambridge University Press (1908), III.3, III.31, VI.8 and XIII.13–18"
+    note: "The chord construction and the comparison of the five edges."
+  - type: book
+    title: "On the sphere and cylinder"
+    authors: ["Archimedes"]
+    relationship: background
+    location: "The Works of Archimedes, edited by T. L. Heath, Cambridge University Press (1897), Book I, Propositions 33 and 42–43"
+    note: "Surface area of the sphere and of a spherical cap."
+  - type: paper
+    title: "Spherical codes and designs"
+    authors: ["P. Delsarte", "J.-M. Goethals", "J. J. Seidel"]
+    relationship: background
+    id: "https://doi.org/10.1007/BF03187604"
+    location: "Definition 5.1 and Examples 5.7–5.8, 5.14–5.16"
+    note: "The classical spherical designs on regular polygons and the five solids."
+  - type: paper
+    title: "A derivation of quantum theory from physical requirements"
+    authors: ["L. Masanes", "M. P. Müller"]
+    relationship: background
+    id: "https://doi.org/10.1088/1367-2630/13/6/063001"
+    location: "Equations (15) and (38)–(39)"
+    note: "Bloch coordinates for the qubit projector and its test probabilities."
+  - type: paper
+    title: "Weighted complex projective 2-designs from bases: optimal state determination by orthogonal measurements"
+    authors: ["A. Roy", "A. J. Scott"]
+    relationship: background
+    id: "https://doi.org/10.1063/1.2748617"
+    location: "Theorem 2.3 and equations (2.2)–(2.3), (2.6)–(2.7)"
+    note: "Projective designs and the sum of squares for the excess of a moment."
+  - type: paper
+    title: "Induced measures in the space of mixed quantum states"
+    authors: ["K. Życzkowski", "H.-J. Sommers"]
+    relationship: background
+    id: "https://doi.org/10.1088/0305-4470/34/35/335"
+    location: "Appendix, equation (A5) and the following paragraph"
+    note: "Squared amplitudes of a uniform complex unit vector."
+  - type: paper
+    title: "Super-symmetric informationally complete measurements"
+    authors: ["H. Zhu"]
+    relationship: background
+    id: "https://doi.org/10.1016/j.aop.2015.08.005"
+    location: "Equations (2) and (8)"
+    note: "The nine Hesse rays in complex dimension three."
+related_formalizations:
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-09-13-000001-v1.json
+    relationship: other
+    note: "albert-frame-triple-invariants at dd06ef5d423a0e4a5d814d2c221e999b98887ee1, earlier AI-generated work of the author on frames in the split Albert algebra. Cited for context only."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-16-000013-v1.json
+    relationship: other
+    note: "compact-albert-recognition at 40d3b344180d9ddb78aaa2876873377c1e631515, earlier AI-generated work of the author on frames in the compact Albert algebra. Cited for context only."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-29-000034-v1.json
+    relationship: other
+    note: "tight-39-code at 46f01c135aacea9003435e7f1dc99b4a69568e83, earlier AI-generated work of the author on a tight code in the Cayley plane. Cited for context only."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000073-v1.json
+    relationship: other
+    note: "cartan-cubic-planes at 38a79db212924d3f85f38d86277330d833f8c83f, earlier AI-generated work of the author on orthogonal planes for Cartan cubics. Cited for context only."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000005-v2.json
+    relationship: other
+    note: "albert-sequential-measurements at 4bdf2176b66678627869e7e2af8654bfb4d18685, earlier AI-generated work of the author on successive tests of an Albert system. Cited for context only."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-10-000057-v1.json
+    relationship: other
+    note: "quaternionic-mub-bound at 12f6e508223a02fe465e4fb7f0c8e454daf720f3, earlier AI-generated work of the author on mutually unbiased quaternionic bases. Cited for context only."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-11-000005-v1.json
+    relationship: other
+    note: "finite-quantum-memory at cfa30b0baf15776a75eb6007e1189391b1891b56, earlier AI-generated work of the author on memory for Jordan measurements. Cited for context only."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000165-v1.json
+    relationship: other
+    note: "projective-face-lattices at d78acdbe78c750816e90d13c31c9cdddbb366f3d, earlier AI-generated work of the author on the faces of a convex body. Cited for context only."
+  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-20-000130-v1.json
+    relationship: other
+    note: "cartan-cubic-rigidity at 1c921b988e92d1661df6d328449ff43a8aab879d, earlier AI-generated work of the author on rigidity of Cartan cubics. Cited for context only."
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Astra 6.3", "OpenAI Sol 6.2", "Anthropic Claude", "Google Gemini"]
+      tool_setup: "OpenAI models prepared the Lean package and checked it against the manuscript. The paper credits earlier work by Anthropic Claude and review by Google Gemini."
+    - method: other
+      tool_setup: "Lean 4.36.0, Mathlib and Lake comparator"
+      note: "The comparator checks that solutions have the independently stated types."
+review:
+  status: unchecked
+status:
+  scope: "Seven statements in EuclidCoin.Challenge are selected for comparison with EuclidCoin.Solution. The counts refer to separate tests on copies of the same draw."
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+  challenge_placeholders: "Only the theorem bodies of the independent statement file may use sorry. The solution imports the proof library and the matching definitions."
+  main_results:
+    - name: Challenge.EuclidCoin.two_chances
+      comparator_config: comparator.json
+    - name: Challenge.EuclidCoin.edge_order
+      comparator_config: comparator.json
+    - name: Challenge.EuclidCoin.polygon
+      comparator_config: comparator.json
+    - name: Challenge.EuclidCoin.sphere
+      comparator_config: comparator.json
+    - name: Challenge.EuclidCoin.one_vertex
+      comparator_config: comparator.json
+    - name: Challenge.EuclidCoin.five_solids
+      comparator_config: comparator.json
+    - name: Challenge.EuclidCoin.hesse
+      comparator_config: comparator.json
+  scope_notes:
+    - "The sphere has normalized surface area. A great circle has normalized arc length. The Hesse ensemble uses unit representatives of complex rays."
+    - "The one-vertex criterion uses transitivity by permutations preserving scalar products. Rotations suffice."
+    - "The appendix result on optimal acceptance rates is proved separately in FairCoin.Qutrit.Three.sharp_rates. The step from adaptive protocols to separable effects is explained in the paper."
