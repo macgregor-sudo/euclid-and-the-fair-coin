@@ -60,7 +60,7 @@ theorem yes_mem (x b : Point) : yes x b ∈ Set.Icc (0 : ℝ) 1 := by
 theorem yes_comm (x b : Point) : yes x b = yes b x := by
   rw [yes, yes, height_comm]
 
-/-- A requested no is a yes in the opposite direction. -/
+/-- A prescribed no is a yes in the opposite direction. -/
 @[simp] theorem yes_antipode (x b : Point) : yes x (antipode b) = 1 - yes x b := by
   rw [yes, height_antipode, yes]
   ring

@@ -3,7 +3,7 @@ module
 public import FairCoin.Three
 
 /-!
-# Tests of the effect inequality
+# Bounds on the coefficients of an effect
 -/
 
 @[expose] public section

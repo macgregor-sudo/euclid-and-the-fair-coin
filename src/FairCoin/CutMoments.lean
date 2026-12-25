@@ -56,7 +56,8 @@ private theorem compact_triangle : IsCompact triangle := by
     change 0 ≤ p.1 ∧ 0 ≤ p.2 ∧ p.1 + p.2 ≤ 1 at hp
     exact ⟨⟨hp.1, hp.2.1⟩, ⟨by linarith [hp.2.1, hp.2.2], by linarith [hp.1, hp.2.2]⟩⟩
 
-/-- Proposition 32. The cap probability, including both threshold endpoints. -/
+/-- Proposition 32. The probability that the first population is at least t,
+including both threshold endpoints. -/
 theorem population_tail (B : Frame) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
     haar {x | t ≤ pop B x 0} = ENNReal.ofReal ((1 - t) ^ 2) := by
   let s : Set (Fin 3 → ℝ) := {p | t ≤ p 0}
@@ -118,7 +119,8 @@ private theorem integral_triangle_slice (f : ℝ × ℝ → ℝ) (hf : Continuou
       exact ha ⟨hc.1, by linarith [hc.2.1, hc.2.2]⟩
     rw [hslice, integral_zero, indicator_of_notMem ha]
 
-/-- Twice the integral over the planar triangle computes an expectation under the population law. -/
+/-- Twice the integral over the planar triangle computes an expectation under
+the distribution of the populations of a uniform pure qutrit. -/
 private theorem triangleLaw_integral (f : (Fin 3 → ℝ) → ℝ) (hf : Continuous f) :
     (∫ p, f p ∂triangleLaw) = 2 * ∫ a in (0 : ℝ)..1, ∫ c in (0 : ℝ)..(1 - a),
       f (bary (a, c)) := by
@@ -209,7 +211,9 @@ theorem basis_haar (B : Frame) : chance haar (basisRecord B) = 1 / 60 := by
     population_law B]
   exact triangle_product
 
-/-- Proposition 32. The same fixed cuts give the two stated moments. -/
+/-- Proposition 32. One pair of cuts serves all copies. Averaged over the cuts, all k tests
+at A answer yes with chance 2/((k+1)(k+2)), and three tests at A, B, C in turn all answer
+yes with chance 1/60. -/
 theorem fixed_cut_moments (k : ℕ) :
     (∫ p, lengths p 0 ^ k ∂cuts) = 2 / (((k : ℝ) + 1) * ((k : ℝ) + 2)) ∧
     (∫ p, lengths p 0 * lengths p 1 * lengths p 2 ∂cuts) = 1 / 60 := by

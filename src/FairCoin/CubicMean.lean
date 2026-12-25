@@ -144,7 +144,8 @@ private theorem pencil_moment (B : Frame) (a b : ℂ) :
   change (∫ x, f x ∂haar) = _
   linarith only [hsum]
 
-/-- Haar averaging of the sum of the row probabilities on identical inputs. -/
+/-- Haar averaging of the sum of the squared moduli of the linear forms on
+identical inputs. -/
 theorem success_formula (B : Frame) {n : ℕ} (T : Fin n → Row) (h : ∀ i, InPencil (T i)) :
     success B T = ∑ i, weight (T i) := by
   have hrow (i : Fin n) (x : UnitVec) :

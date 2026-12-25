@@ -8,7 +8,9 @@ public import FairCoin.Orders
 public import FairCoin.Budgets
 
 /-!
-# Exclusion rates at three copies
+# Greatest probability of acceptance at three copies
+
+The theorem here is outside the seven statements selected for comparison.
 -/
 
 @[expose] public section
@@ -19,7 +21,8 @@ open scoped Matrix ComplexConjugate
 
 namespace FairCoin.Qutrit.Three
 
-/-- The sharp rates at a fixed length of three copies, excluding all nine inputs. -/
+/-- The greatest probabilities of acceptance at a fixed length of three copies,
+excluding all nine inputs. -/
 theorem sharp_rates (B : Frame) :
     (∀ (n : ℕ) (T : Fin n → Row), IsEffect T → Excludes B T →
       success B T ≤ 1 / 5 ∧ (Separable T → success B T ≤ 1 / 10)) ∧

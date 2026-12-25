@@ -5,9 +5,13 @@ public import Mathlib
 /-!
 # The sphere and the two counts
 
-Each entry of a list specifies a direction and the requested answer, with
+Each entry of a list specifies a direction and the prescribed answer, with
 the opposite direction used for no. Conditioning on just one draw places
 the product of chances inside the average.
+
+Statement numbers here run from 1 to 35 through all numbered statements of the
+paper in order. Theorem 26, for example, is printed as Theorem 6.4. The file
+docs/PAPER-COVERAGE.tsv lists all 35.
 -/
 
 @[expose] public section
@@ -45,7 +49,8 @@ def FairChords (b : Point) (f : ℝ → ℝ) : Prop :=
 /-- Expectations act linearly. Only integrable observables are evaluated for a measure. -/
 abbrev Law := (Point → ℝ) →ₗ[ℝ] ℝ
 
-/-- One conditional product per draw (Postulate 12). A no at a pole is a yes at its antipode. -/
+/-- The mean, over one draw of the point, of the product of the chances given that
+point (Postulate 12). A no at a pole is a yes at its antipode, the opposite point. -/
 def prob (μ : Law) (bs : List Point) : ℝ := μ (fun x => (bs.map (yes x)).prod)
 
 /-- Repeated yes at one pole, with the draw held fixed. -/
@@ -62,7 +67,7 @@ def First (μ ν : Law) (k : ℕ) : Prop := IsLeast {n | ¬ Agree μ ν n} k
 def Exclusion (μ ν : Law) (k : ℕ) : Prop :=
   IsLeast {n | ∃ bs : List Point, bs.length = n ∧ prob μ bs = 0 ∧ 0 < prob ν bs} k
 
-/-- The weighted sum of readings at the indicated points. -/
+/-- The weighted sum of the values of a function at the indicated points. -/
 def weighted {ι : Type} [Fintype ι] (v : ι → Point) (w : ι → ℝ) : Law :=
   ∑ i, w i • LinearMap.proj (v i)
 
@@ -208,7 +213,7 @@ def count : Solid → ℕ
 section Coordinates
 variable {R : Type} [Ring R]
 
-/-- Example 22. Alternate corners of the cube with coordinates of magnitude two. -/
+/-- Example 22. Alternate vertices of the cube with coordinates of magnitude two. -/
 def alternate : Fin 4 → Fin 3 → R :=
   ![![2,2,2], ![2,-2,-2], ![-2,2,-2], ![-2,-2,2]]
 
@@ -236,7 +241,7 @@ def Edge (s : Solid) (i j : Fin s.count) : Prop :=
   i ≠ j ∧ ∀ k, i ≠ k →
     chord (vertex s i).val (vertex s j).val ≤ chord (vertex s i).val (vertex s k).val
 
-/-- Theorem 11. Chance of no across an edge. -/
+/-- Theorem 11. Chance of no with the point at one end of an edge and the test at the other. -/
 def refusal : Solid → ℝ
   | tetra => 2/3
   | octa => 1/2
@@ -244,7 +249,7 @@ def refusal : Solid → ℝ
   | icosa => (5 - Real.sqrt 5)/10
   | dodeca => (3 - Real.sqrt 5)/6
 
-/-- The first power to disagree with the spherical mean (Proposition 29). -/
+/-- The first power of the height whose mean differs between solid and sphere (Proposition 29). -/
 def depth : Solid → ℕ
   | tetra => 3
   | octa | cube => 4
@@ -279,7 +284,8 @@ def axis (B : Frame) (i : Fin 3) : UnitVec := ⟨B i, mem_sphere_zero_iff_norm.m
 /-- Section 8. Born transition probability on unit representatives. -/
 def born (x b : UnitVec) : ℝ := ‖inner ℂ b.val x.val‖ ^ 2
 
-/-- Section 8. The three populations in frame B. -/
+/-- Section 8. The three populations, that is, the probabilities of the three outcomes,
+in the orthonormal basis B. -/
 def pop (B : Frame) (x : UnitVec) (i : Fin 3) : ℝ := born x (axis B i)
 
 /-- Section 8. A test record specifies a direction and the answer, true for yes. -/
@@ -297,7 +303,7 @@ def chance (μ : Measure UnitVec) (r : Record) : ℝ :=
 def repeated (μ : Measure UnitVec) (b : UnitVec) (k : ℕ) : ℝ :=
   ∫ x, born x b ^ k ∂μ
 
-/-- Proposition 32. The three yes answers at the defining basis in order. -/
+/-- Proposition 32. Yes answers, in order, at the three rays of the orthonormal basis B. -/
 def basisRecord (B : Frame) : Record :=
   [(axis B 0, true), (axis B 1, true), (axis B 2, true)]
 

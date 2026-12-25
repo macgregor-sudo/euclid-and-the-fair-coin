@@ -110,7 +110,7 @@ private theorem cubic_hesse (B : Frame) (a : Row) (i p : Fin 3) :
   intro t _
   ring
 
-/-- Vanishing on the nine Hesse rays is exactly the pencil condition. -/
+/-- Vanishing on the nine Hesse rays is exactly membership in the span of x³+y³+z³ and xyz. -/
 theorem pencil_iff (B : Frame) (a : Row) :
     (∀ l, cubic a (coords B (hesse B l)) = 0) ↔ InPencil a := by
   constructor

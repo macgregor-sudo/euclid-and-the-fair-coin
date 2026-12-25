@@ -3,7 +3,7 @@ module
 public import FairCoin.Records
 
 /-!
-# Signs, sums of squares and the single vertex test
+# Signs, sums of squares and the one-vertex criterion
 -/
 
 @[expose] public section
@@ -29,11 +29,11 @@ def signChance (e : Fin 3 → Point) (x : Point) : Option (Fin 3) → Bool → �
   | none, a => if a then 1 else 0
   | some i, a => if a then yes x (e i) else 1 - yes x (e i)
 
-/-- Construction 24. Count the minus signs of the answer string. -/
+/-- Construction 24. Count the minus signs in a list of signs, one for each copy. -/
 def noCount {k : ℕ} (a : Fin k → Bool) : ℕ :=
   (Finset.univ.filter fun j => a j = false).card
 
-/-- Construction 24. The coordinate product associated with an ordered list. -/
+/-- Construction 24. The mean score of an ordered list at the point x, a product of coordinates. -/
 def score {k : ℕ} (e : Fin 3 → Point) (I : Fin k → Option (Fin 3)) (x : Point) : ℝ :=
   ∏ j, scoreCoord e x (I j)
 
@@ -281,7 +281,7 @@ theorem one_vertex_gt (v : ι → Point) (hv : Homogeneous v) (i : ι)
     fun h => hd ((one_vertex v hv i μ k h1 hq).mpr h)
   exact lt_of_le_of_ne (sub_nonneg.mp hnonneg) (Ne.symm hne)
 
-/-- Corollary 27. Every ordered answer string is included. False counts
+/-- Corollary 27. Every record of tests at one vertex is included. False counts
 as a no. Each reversal negates the same positive excess. -/
 theorem first_parity (v : ι → Point) (hv : Homogeneous v) (i : ι)
     (μ : Law) (k : ℕ) (h1 : μ (fun _ => 1) = 1)

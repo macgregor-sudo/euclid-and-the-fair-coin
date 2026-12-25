@@ -26,7 +26,7 @@ theorem ensemble_probability (B : Frame) : IsProbabilityMeasure (ensemble B) := 
   norm_num [ensemble, smul_apply, sum_apply, Fintype.card_prod]
   exact ENNReal.inv_mul_cancel (by norm_num) (by simp)
 
-/-- The frame inner products are the Kronecker deltas. -/
+/-- The inner products of an orthonormal basis are the Kronecker deltas. -/
 private theorem frame_inner (B : Frame) (i j : Fin 3) :
     inner ℂ (B i) (B j) = if i = j then 1 else 0 := by
   split
@@ -91,7 +91,7 @@ private theorem hesse_inner_normSq (B : Frame) (i j p q : Fin 3) :
 
 
 /-- Construction 33. The three trines from Zhu (2015), equations (2) and (8),
-have squared overlap one quarter between distinct labels. -/
+have transition probability one quarter between distinct labels. -/
 theorem hesse_overlap (B : Frame) (l m : Label) :
     born (hesse B l) (hesse B m) = if l = m then 1 else 1 / 4 := by
   rcases l with ⟨i, p⟩
@@ -148,7 +148,7 @@ private theorem repeated_ensemble (B : Frame) (l : Label) (k : ℕ) :
   rw [h, smul_eq_mul]
   ring
 
-/-- The dot product of coordinate vectors recovers the ambient Hermitian pairing. -/
+/-- The scalar product of coordinate vectors recovers the ambient Hermitian pairing. -/
 private theorem dot_conj_eq_inner (x y : E) :
     x.ofLp ⬝ᵥ (fun i => conj (y.ofLp i)) = inner ℂ y x := by
   simp [dotProduct, PiLp.inner_apply, RCLike.inner_apply]
@@ -247,7 +247,7 @@ private theorem trace_axes_mul (B : Frame) (i j : Fin 3) :
   rw [frame_inner]
   by_cases h : i = j <;> simp [h, eq_comm]
 
-/-- The summed projectors of an orthonormal frame give the identity. -/
+/-- The summed projectors of an orthonormal basis give the identity. -/
 private theorem sum_axes_proj (B : Frame) : (∑ i, proj (axis B i)) = 1 := by
   let S := ∑ i, proj (axis B i)
   have hS : Sᴴ = S := by simp [S, Matrix.conjTranspose_sum, proj_hermitian]
@@ -258,7 +258,7 @@ private theorem sum_axes_proj (B : Frame) : (∑ i, proj (axis B i)) = 1 := by
   rw [htr₂, mul_one, htr, one_mul, Matrix.trace_one]
   norm_num
 
-/-- Construction 33. The average matrix equals the uniform basis average and I/3. -/
+/-- Construction 33. The average state equals the uniform basis average and I/3. -/
 theorem hesse_average (B : Frame) :
     (∫ x, proj x ∂ensemble B) = (1 / 3 : ℂ) • (∑ i, proj (axis B i)) ∧
     (∫ x, proj x ∂ensemble B) = (1 / 3 : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
@@ -395,7 +395,8 @@ private theorem chance_two_trace {μ : Measure UnitVec} [IsFiniteMeasure μ] (t 
   rw [ofReal_integral hf]
   simp only [trace_two_mul, trace_effect, Complex.ofReal_mul]
 
-/-- Example 34. Every binary record in arbitrary directions through length two agrees. -/
+/-- Example 34. Every binary record in arbitrary directions through length two agrees,
+by the 2-design property of the Hesse configuration. -/
 theorem hesse_agree (B : Frame) (r : Record) (hr : r.length ≤ 2) :
     chance (ensemble B) r = chance haar r := by
   let : IsProbabilityMeasure (ensemble B) := ensemble_probability B
@@ -416,7 +417,8 @@ theorem hesse_repeated (B : Frame) (l : Label) :
     repeated haar (hesse B l) 3 = 1 / 10 := by
   norm_num [repeated_ensemble, repeated_haar]
 
-/-- Example 34. The three defining basis tests give an exclusion. -/
+/-- Example 34. The three tests at the rays of the orthonormal basis from which the
+nine rays are built give an exclusion. -/
 theorem hesse_basis (B : Frame) :
     chance (ensemble B) (basisRecord B) = 0 ∧ chance haar (basisRecord B) = 1 / 60 := by
   refine ⟨?_, basis_haar B⟩

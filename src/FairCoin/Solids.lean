@@ -15,7 +15,8 @@ open MeasureTheory
 
 namespace FairCoin.Solid
 
-/-- Proposition 29. Mean at the first unequal power. -/
+/-- Proposition 29. The solid's mean for the first power of the height whose mean
+differs from the sphere's. -/
 def firstMoment : Solid → ℝ
   | tetra => 2/9
   | octa => 1/3
@@ -31,7 +32,7 @@ theorem area_mass : area (fun _ => 1) = 1 := by
   have ht := area_yes_pow (normalize 0) 0
   simpa using ht
 
-/-- A row of the table evaluates every height moment. -/
+/-- A table row evaluates every height moment. -/
 theorem vertex_power (s : Solid) (i : Fin s.count) (j : ℕ) :
     power (uniform s.vertex) (s.vertex i) j = s.row (fun x => x ^ j) / s.count := by
   rw [power, uniform_apply, Fintype.card_fin, height_sum s i (fun x => x ^ j)]
@@ -42,7 +43,7 @@ theorem vertex_q (s : Solid) (i : Fin s.count) (j : ℕ) :
   rw [q, uniform_apply, Fintype.card_fin]
   exact congrArg (fun a : ℝ => a / (s.count : ℝ)) (height_sum s i (fun x => ((1+x)/2) ^ j))
 
-/-- Proposition 29. The moments through the first discrepancy at every vertex. -/
+/-- Proposition 29. The moments through the first power whose mean differs, at every vertex. -/
 theorem moments (s : Solid) (i : Fin s.count) :
     let b := vertex s i
     let μ := uniform (vertex s)
@@ -71,7 +72,7 @@ theorem moments (s : Solid) (i : Fin s.count) :
     have hn : j ≠ 0 := by rintro rfl; simp at hj
     cases s <;> first | contradiction | simp [row, neg_div, hj.neg_pow, hn]
 
-/-- At the first unequal height power, only the leading term survives
+/-- At the first power of the height whose mean differs, only the leading term survives
 when the reading is raised to that power (Theorem 30). -/
 theorem gap_of_lower (μ ν : Law) (b : Point) (k : ℕ)
     (h : ∀ j < k, power μ b j = power ν b j) :
@@ -172,10 +173,10 @@ theorem comparison_placed (s : Solid) (v : Fin s.count → Point)
         q area (v i) s.depth < q (uniform v) (v i) s.depth :=
   table_comparison s v hv
 
-/-- Example 22. Four rejections at the four tetrahedral vertices. -/
+/-- Example 22. Four answers no at the four tetrahedral vertices. -/
 def tetraNo : List Point := List.ofFn (fun i => antipode (vertex tetra i))
 
-/-- Alternate cube corners have zero sum of heights and a constant sum
+/-- Alternate cube vertices have zero sum of heights and a constant sum
 of squared heights. This is the coordinate calculation in Example 22. -/
 private theorem tetra_sums (x : Point) :
     (∑ i : Fin 4, height x (vertex tetra i)) = 0 ∧
@@ -209,7 +210,7 @@ private theorem quartic (a b c d : ℝ) (h : a + b + c + d = 0)
   subst d
   linear_combination ((a^2+b^2+c^2+(-(a+b+c))^2 - 8/3) / 128) * hs
 
-/-- Example 22. The pointwise product for all four rejections. -/
+/-- Example 22. The pointwise product for all four answers no. -/
 theorem tetra_product (x : Point) :
     (tetraNo.map (yes x)).prod =
       (5/9 - (∑ i, height x (vertex tetra i) ^ 3) / 3 -
@@ -223,7 +224,7 @@ theorem tetra_product (x : Point) :
   simp only [yes_antipode, Fin.prod_univ_four, Fin.sum_univ_four]
   exact quartic _ _ _ _ hs hq
 
-/-- Example 22. The agreement, the three repeated tests, and the four rejections. -/
+/-- Example 22. The agreement, the three repeated tests, and the four answers no. -/
 theorem tetra_example :
     let μ := uniform (vertex tetra)
     (∀ k ≤ 2, Agree μ area k) ∧

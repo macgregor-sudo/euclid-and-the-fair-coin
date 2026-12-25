@@ -47,7 +47,8 @@ theorem toReal_pair (a b : ℤ) : toReal ⟨a, b⟩ = (a : ℝ) + (b : ℝ) * τ
 @[local simp] private theorem toReal_root : toReal Zsqrtd.sqrtd = τ := by
   norm_num [Zsqrtd.sqrtd, toReal_pair]
 
-/-- The raw coordinates over the quadratic integers. -/
+/-- The raw coordinates over the quadratic integers (raw: before division by the length
+of the vector). -/
 def exactRaw (s : Solid) : Fin s.count → Fin 3 → Quadratic :=
   raw Zsqrtd.sqrtd s
 
@@ -339,7 +340,7 @@ theorem homogeneous (s : Solid) : Homogeneous (vertex s) := by
   exact dot_mulVec_of_transpose_mul_self M hM _ _
 
 -- The level labels record the pole, antipode, zero, and the positive and negative
--- levels of each of the two remaining magnitudes. The row is read in raw label order.
+-- levels of each of the two remaining magnitudes. The table row is read in raw label order.
 private def levelLabels : (s : Solid) → Fin s.count → Fin 7
   | tetra => ![0,4,4,4]
   | octa => ![0,1,2,2,2,2]
@@ -488,7 +489,7 @@ private theorem chord_le_iff_height_ge (x y z : Point) :
   unfold yes at hy hz
   constructor <;> intro h <;> linarith
 
-/-- Proposition 28 and Theorem 11. Edge heights, lengths and probabilities. -/
+/-- Proposition 28 and Theorem 11. The classical edge lengths, with heights and probabilities. -/
 theorem edge_reading (s : Solid) :
     (∀ i, ∃ j, s.Edge i j) ∧
     ∀ i j, (s.Edge i j ↔ height (vertex s i) (vertex s j) = 1 - 2 * s.refusal) ∧

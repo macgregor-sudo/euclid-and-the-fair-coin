@@ -13,10 +13,10 @@ open MeasureTheory
 
 namespace FairCoin
 
-/-- Postulate 12. True requests yes and false requests no at the indicated pole. -/
+/-- Postulate 12. True prescribes yes and false prescribes no at the indicated pole. -/
 def orient (b : Point) (a : Bool) : Point := if a then b else antipode b
 
-/-- Postulate 12. Answer strings may have different poles at every position. -/
+/-- Postulate 12. Records may have different poles at every position. -/
 theorem prob_orient (μ : Law) (r : List (Point × Bool)) :
     prob μ (r.map (fun t => orient t.1 t.2)) =
       μ (fun x => (r.map (fun t => if t.2 then yes x t.1 else 1 - yes x t.1)).prod) := by

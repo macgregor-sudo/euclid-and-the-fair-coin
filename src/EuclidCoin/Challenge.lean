@@ -5,9 +5,13 @@ public import Mathlib
 /-!
 # The sphere and the two counts
 
-Each entry of a list specifies a direction and the requested answer, with
+Each entry of a list specifies a direction and the prescribed answer, with
 the opposite direction used for no. Conditioning on just one draw places
 the product of chances inside the average.
+
+Statement numbers here run from 1 to 35 through all numbered statements of the
+paper in order. Theorem 26, for example, is printed as Theorem 6.4. The file
+docs/PAPER-COVERAGE.tsv lists all 35.
 -/
 
 @[expose] public section
@@ -45,7 +49,8 @@ def FairChords (b : Point) (f : ℝ → ℝ) : Prop :=
 /-- Expectations act linearly. Only integrable observables are evaluated for a measure. -/
 abbrev Law := (Point → ℝ) →ₗ[ℝ] ℝ
 
-/-- One conditional product per draw (Postulate 12). A no at a pole is a yes at its antipode. -/
+/-- The mean, over one draw of the point, of the product of the chances given that
+point (Postulate 12). A no at a pole is a yes at its antipode, the opposite point. -/
 def prob (μ : Law) (bs : List Point) : ℝ := μ (fun x => (bs.map (yes x)).prod)
 
 /-- Repeated yes at one pole, with the draw held fixed. -/
@@ -62,7 +67,7 @@ def First (μ ν : Law) (k : ℕ) : Prop := IsLeast {n | ¬ Agree μ ν n} k
 def Exclusion (μ ν : Law) (k : ℕ) : Prop :=
   IsLeast {n | ∃ bs : List Point, bs.length = n ∧ prob μ bs = 0 ∧ 0 < prob ν bs} k
 
-/-- The weighted sum of readings at the indicated points. -/
+/-- The weighted sum of the values of a function at the indicated points. -/
 def weighted {ι : Type} [Fintype ι] (v : ι → Point) (w : ι → ℝ) : Law :=
   ∑ i, w i • LinearMap.proj (v i)
 
@@ -208,7 +213,7 @@ def count : Solid → ℕ
 section Coordinates
 variable {R : Type} [Ring R]
 
-/-- Example 22. Alternate corners of the cube with coordinates of magnitude two. -/
+/-- Example 22. Alternate vertices of the cube with coordinates of magnitude two. -/
 def alternate : Fin 4 → Fin 3 → R :=
   ![![2,2,2], ![2,-2,-2], ![-2,2,-2], ![-2,-2,2]]
 
@@ -236,7 +241,7 @@ def Edge (s : Solid) (i j : Fin s.count) : Prop :=
   i ≠ j ∧ ∀ k, i ≠ k →
     chord (vertex s i).val (vertex s j).val ≤ chord (vertex s i).val (vertex s k).val
 
-/-- Theorem 11. Chance of no across an edge. -/
+/-- Theorem 11. Chance of no with the point at one end of an edge and the test at the other. -/
 def refusal : Solid → ℝ
   | tetra => 2/3
   | octa => 1/2
@@ -244,7 +249,7 @@ def refusal : Solid → ℝ
   | icosa => (5 - Real.sqrt 5)/10
   | dodeca => (3 - Real.sqrt 5)/6
 
-/-- The first power to disagree with the spherical mean (Proposition 29). -/
+/-- The first power of the height whose mean differs between solid and sphere (Proposition 29). -/
 def depth : Solid → ℕ
   | tetra => 3
   | octa | cube => 4
@@ -279,7 +284,8 @@ def axis (B : Frame) (i : Fin 3) : UnitVec := ⟨B i, mem_sphere_zero_iff_norm.m
 /-- Section 8. Born transition probability on unit representatives. -/
 def born (x b : UnitVec) : ℝ := ‖inner ℂ b.val x.val‖ ^ 2
 
-/-- Section 8. The three populations in frame B. -/
+/-- Section 8. The three populations, that is, the probabilities of the three outcomes,
+in the orthonormal basis B. -/
 def pop (B : Frame) (x : UnitVec) (i : Fin 3) : ℝ := born x (axis B i)
 
 /-- Section 8. A test record specifies a direction and the answer, true for yes. -/
@@ -297,7 +303,7 @@ def chance (μ : Measure UnitVec) (r : Record) : ℝ :=
 def repeated (μ : Measure UnitVec) (b : UnitVec) (k : ℕ) : ℝ :=
   ∫ x, born x b ^ k ∂μ
 
-/-- Proposition 32. The three yes answers at the defining basis in order. -/
+/-- Proposition 32. Yes answers, in order, at the three rays of the orthonormal basis B. -/
 def basisRecord (B : Frame) : Record :=
   [(axis B 0, true), (axis B 1, true), (axis B 2, true)]
 
@@ -340,11 +346,24 @@ open FairCoin
 
 namespace Challenge.EuclidCoin
 
-/-- Theorem 6. In every direction the two postulates characterize the diameter reading. -/
+/-!
+## The seven statements
+
+The principal results are `one_vertex`, which decides agreement from one vertex, and
+`five_solids`, which gives the first change, the excess and exclusion for the five
+solids. The statements `polygon` and `sphere` are supporting comparisons of the two
+counts. The statements `two_chances` (Jensen's bounded midpoint theorem) and
+`edge_order` (the classical edge lengths of the five solids) are background, and
+`hesse` is a worked example on a known projective 2-design.
+-/
+
+/-- Background, Theorem 6. This is Jensen's bounded midpoint theorem on the diameter.
+In every direction the two postulates characterize the diameter reading. -/
 theorem two_chances (b : Point) (f : ℝ → ℝ) :
     IsTest f ∧ FairChords b f ↔ Set.EqOn f id (Set.Icc 0 1) := by sorry
 
-/-- Theorem 11. The five probabilities of no decrease in Euclid's order. -/
+/-- Background, Theorem 11. The classical edge lengths of the five solids. The five
+probabilities of no decrease in Euclid's order. -/
 theorem edge_order :
     (∀ s : Solid, (∀ i, ∃ j, s.Edge i j) ∧ ∀ i j, s.Edge i j →
       1 - yes (s.vertex i) (s.vertex j) = s.refusal ∧
@@ -352,22 +371,30 @@ theorem edge_order :
     Solid.tetra.refusal > Solid.octa.refusal ∧ Solid.octa.refusal > Solid.cube.refusal ∧
     Solid.cube.refusal > Solid.icosa.refusal ∧ Solid.icosa.refusal > Solid.dodeca.refusal := by sorry
 
-/-- Theorem 21. Both counts for a regular polygon equal the number of vertices. -/
+/-- Supporting comparison, Theorem 21, circle. Both counts for a regular polygon, compared
+with its great circle, equal the number of vertices. Agreement on shorter records is the
+known design property, and one answer rules out at most one vertex. -/
 theorem polygon (C : GreatCircle) (n : ℕ) (hn : 3 ≤ n) (α : ℝ) :
     First (uniform (C.vertex n α)) C.arc n ∧ Exclusion (uniform (C.vertex n α)) C.arc n := by sorry
 
-/-- Theorem 21. For the sphere a change is detectable before exclusion. -/
+/-- Supporting comparison, Theorem 21, sphere. For at least three distinct points of positive
+weight, some probability changes before any record excludes them all. For five or more
+points Roy and Scott's bound on the first change is smaller than the one here. -/
 theorem sphere {ι : Type} [Fintype ι] (v : ι → Point) (hv : Function.Injective v)
     (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hw1 : ∑ i, w i = 1) (hn : 3 ≤ Fintype.card ι) :
     (∃ d, First (weighted v w) area d ∧ 0 < d ∧ d ≤ Fintype.card ι - 1) ∧
     Fintype.card ι - 1 < Fintype.card ι ∧ Exclusion (weighted v w) area (Fintype.card ι) := by sorry
 
-/-- Theorem 26. At every length a single vertex detects failure, with positive excess. -/
+/-- Principal result, Theorem 26. At every length a single vertex detects failure, with
+positive excess. Roy and Scott's equality criterion, a form of the Welch bound, uses the
+mean over two independent vertices. Here symmetry reduces it to one vertex. -/
 theorem one_vertex {ι : Type} [Fintype ι] (v : ι → Point) (hv : Homogeneous v) (i : ι) (k : ℕ) :
     (Agree (uniform v) area k ↔ q (uniform v) (v i) k = 1 / ((k : ℝ) + 1)) ∧
     (¬ Agree (uniform v) area k → 1 / ((k : ℝ) + 1) < q (uniform v) (v i) k) := by sorry
 
-/-- Theorem 30. The two least lengths and the exact gain at every vertex. -/
+/-- Principal result, Theorem 30. The two least lengths and the exact excess at every
+vertex of each of the five solids. The first change is one more than the known strength
+of the solid as a spherical design. -/
 theorem five_solids (s : Solid) :
     let μ := uniform s.vertex
     First μ area s.depth ∧ Exclusion μ area s.count ∧
@@ -376,7 +403,9 @@ theorem five_solids (s : Solid) :
 
 open FairCoin.Qutrit
 
-/-- Example 34. All shorter records agree. The basis record excludes all nine rays. -/
+/-- Worked example, Example 34. Agreement through two tests is the known 2-design property
+of the Hesse configuration. At three tests two particular records are evaluated, and the
+basis record excludes all nine rays. -/
 theorem hesse (B : Frame) :
     (∀ r : Record, r.length ≤ 2 → chance (ensemble B) r = chance haar r) ∧
     (∀ l : Label, repeated (ensemble B) (Qutrit.hesse B l) 2 = 1 / 6 ∧

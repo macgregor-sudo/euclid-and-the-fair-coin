@@ -7,7 +7,7 @@ public import FairCoin.Polygon
 # Comparing a finite source with surface area
 
 The record and score identities apply to many linear functionals.
-Here the reference is normalized surface area and the weights are probabilities.
+Here the uniform source is normalized surface area and the weights are probabilities.
 -/
 
 @[expose] public section
@@ -22,7 +22,7 @@ theorem area_positive (bs : List Point) : 0 < prob area bs :=
 
 variable {ι : Type} [Fintype ι]
 
-/-- Proposition 17 for the two comparison sources, with arbitrary positive weights. -/
+/-- Proposition 17 for the two uniform sources, with arbitrary positive weights. -/
 theorem one_per_point (v : ι → Point) (hv : Function.Injective v) (w : ι → ℝ)
     (hw : ∀ i, 0 < w i) (h1 : ∑ i, w i = 1) :
     Exclusion (weighted v w) area (Fintype.card ι) ∧
@@ -44,7 +44,7 @@ theorem greatest_weight_gain (v : ι → Point) (hv : Function.Injective v)
   exact (greatest_weight v hv w hw hw1 hn i hi).1.trans_lt
     (greatest_weight v hv w hw hw1 hn i hi).2
 
-/-- Theorem 21. The first difference on the sphere precedes exclusion. -/
+/-- Theorem 21. The first change on the sphere precedes exclusion. -/
 theorem sphere_counts (v : ι → Point) (hv : Function.Injective v)
     (w : ι → ℝ) (hw : ∀ i, 0 < w i) (hw1 : ∑ i, w i = 1) (hn : 3 ≤ Fintype.card ι) :
     (∃ d, First (weighted v w) area d ∧ 0 < d ∧ d ≤ Fintype.card ι - 1) ∧
@@ -59,7 +59,8 @@ theorem area_squares (v : ι → Point) (hv : Homogeneous v) (i : ι)
         ∑ I : Fin k → Option (Fin 3), ((uniform v - area) (score e I)) ^ 2 :=
   vertex_sum_squares v hv i area k Solid.area_mass (fun b => (area_repeat b k).1) e he
 
-/-- Theorem 26. One vertex witnesses every failure of agreement. -/
+/-- Theorem 26. One vertex witnesses every failure of agreement. Roy and Scott give the
+equality criterion with a mean over two vertices, a form of the Welch bound. -/
 theorem vertex_criterion (v : ι → Point) (hv : Homogeneous v) (i : ι) (k : ℕ) :
     (Agree (uniform v) area k ↔ q (uniform v) (v i) k = 1 / ((k : ℝ) + 1)) ∧
     (¬ Agree (uniform v) area k → 1 / ((k : ℝ) + 1) < q (uniform v) (v i) k) :=

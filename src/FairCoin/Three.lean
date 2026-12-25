@@ -14,7 +14,7 @@ open scoped Matrix ComplexConjugate
 
 namespace FairCoin.Qutrit.Three
 
-/-- Coordinates in the chosen frame and in its third tensor power. -/
+/-- Coordinates in the chosen orthonormal basis and in its third tensor power. -/
 abbrev Coord := Fin 3 → ℂ
 abbrev Word := Fin 3 × Fin 3 × Fin 3
 abbrev Row := Word → ℂ
@@ -54,7 +54,8 @@ def InPencil (a : Row) : Prop :=
 def weight (a : Row) : ℝ :=
   3 * Complex.normSq (diagonal a) / 10 + Complex.normSq (mixed a) / 60
 
-/-- An accepting outcome with n scalar amplitudes, specified in the triple basis.
+/-- An accepting outcome with n scalar amplitudes, specified in the product basis of the
+three copies.
 The inequality is imposed on every input vector, including entangled vectors. -/
 def IsEffect {n : ℕ} (T : Fin n → Row) : Prop :=
   ∀ z : Row, ∑ i, Complex.normSq (applyRow (T i) z) ≤ ∑ t, Complex.normSq (z t)

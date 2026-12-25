@@ -3,7 +3,7 @@ module
 public import FairCoin.Three
 
 /-!
-# Split cubics and the alternating coefficient
+# Products of three linear forms and the alternating coefficient
 -/
 
 @[expose] public section

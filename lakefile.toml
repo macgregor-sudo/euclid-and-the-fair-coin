@@ -1,6 +1,6 @@
 name = "euclid_and_the_fair_coin"
-version = "1.0.0"
-description = "A chord rule for binary tests, the five regular solids and the Hesse rays. How many copies change a probability or rule out every point?"
+version = "1.0.1"
+description = "How many copies of a random point change a probability, and how many rule out a finite source? A criterion at one vertex and exact counts for the five regular solids, with supporting comparisons, classical background and a worked example on the Hesse rays."
 defaultTargets = ["FairCoin", "EuclidCoin"]
 
 [leanOptions]

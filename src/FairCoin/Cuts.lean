@@ -200,7 +200,8 @@ private theorem cone_eq_preimage (B : Frame) (s t : ℝ) :
 
 private def sectorShift (s t : ℝ) : Fin 3 → ℝ := ![s, 0, t]
 
-/-- The linear map taking each section of the shell to its upper corner at `(s,t)`. -/
+/-- The linear map taking each section of the set `shell` to its upper corner at `(s,t)`.
+The set consists of the nonnegative triples with sum strictly between 0 and 1. -/
 private def sectorMap (s t : ℝ) : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → ℝ) :=
   Matrix.toLin' !![1 - t, s, s; 0, 1 - s - t, 0; t, t, 1 - s]
 
@@ -225,7 +226,7 @@ private theorem det_sectorMap (s t : ℝ) :
   simp
   ring
 
-/-- Scaling two directions in the shell leaves its radial coordinate fixed. -/
+/-- Scaling two directions in the set `shell` leaves its radial coordinate fixed. -/
 private theorem image_sectorMap (s t : ℝ) (hs : 0 ≤ s) (ht : 0 ≤ t) (hd : 0 ≤ 1 - s - t) :
     sectorMap s t '' shell = sector s t := by
   ext v
@@ -517,7 +518,7 @@ private theorem endPop_law (B : Frame) :
     rw [clamp_triangle]
   rw [hr, triangle_rectangle _ _ (le_max_right _ _) (le_max_right _ _)]
 
-/-- Proposition 32. The area source has total mass one. -/
+/-- Proposition 32. The uniform distribution on the unit vectors of C^3 has total mass one. -/
 theorem haar_probability : IsProbabilityMeasure haar := by
   infer_instance
 

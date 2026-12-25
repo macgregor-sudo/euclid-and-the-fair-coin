@@ -145,7 +145,8 @@ private theorem chord_eq_of_sq (x y : Vec) (r : ℝ) (hr : 0 ≤ r)
     (h : chord x y ^ 2 = r ^ 2) : chord x y = r :=
   (sq_eq_sq₀ (chord_nonneg x y) hr).mp h
 
-/-- The squared refusal reading fixes a nonnegative chord length for every edge. -/
+/-- The chance of no, a quarter of the squared length, fixes a nonnegative chord
+length for every edge. -/
 private theorem edgeLength_of_sq (s : Solid) (r : ℝ) (hr : 0 ≤ r)
     (hp : 0 < s.refusal) (hsq : r ^ 2 = 4 * s.refusal) : EdgeLength s r := by
   obtain ⟨hex, hread⟩ := edge_reading s

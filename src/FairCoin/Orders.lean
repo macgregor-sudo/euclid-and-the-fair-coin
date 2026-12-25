@@ -36,7 +36,8 @@ private theorem separate_diagonal (i : Fin 6) : diagonal (separate i) = 0 := by
 private theorem separate_mixed (i : Fin 6) : mixed (separate i) = 1 := by
   fin_cases i <;> norm_num [mixed, separate, orders]
 
-/-- Acceptance of all six orders is a separable effect of weight one tenth. -/
+/-- Acceptance of all six orders is a separable effect. Its weights sum to one
+tenth. By `success_formula` this is its probability of acceptance for a uniform pure qutrit. -/
 theorem separate_witness :
     IsEffect separate ∧ Separable separate ∧ (∀ i, InPencil (separate i)) ∧
       (∑ i, weight (separate i)) = 1 / 10 := by

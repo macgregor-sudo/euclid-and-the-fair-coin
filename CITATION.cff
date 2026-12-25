@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: >-
   Please cite this Lean 4 companion to Robert R. MacGregor’s paper
   “On Euclid, a fair coin, and the five solids” as software.
-  The paper is Hexagon 2612.05400v1 (https://hexagonmath.org/abs/2612.05400v1).
+  The package follows version 3 of the paper,
+  Hexagon 2612.05400v3 (https://hexagonmath.org/abs/2612.05400v3).
 title: "On Euclid, a fair coin, and the five solids — Lean 4 formalization"
 type: software
 authors:
@@ -11,11 +12,16 @@ authors:
     orcid: https://orcid.org/0009-0003-1734-8054
 license: Apache-2.0
 repository-code: https://github.com/macgregor-sudo/euclid-and-the-fair-coin
-version: "1.0.0"
+version: "1.0.1"
 abstract: >-
-  Suppose that the mean chance of yes under a fair choice of chord endpoint
-  depends only on the midpoint. With axial symmetry and certainty at the
-  poles this fixes the chance of yes. When copies share a single draw, a
-  record can change probability before any record excludes
-  the finite source. This package compares the two counts for regular
-  polygons, the five regular solids and the nine Hesse rays.
+  Compare a finite source of points with the uniform source on its sphere
+  or great circle, by separate yes-or-no tests on copies of a single draw.
+  The first change is the least number of tests at which some record
+  changes probability. Exclusion is the least number at which some record
+  rules out the finite source. There are two principal results. One decides
+  agreement from tests at one vertex when symmetries carry each vertex to
+  every other. The other gives both counts and the exact excess for the five
+  regular solids. Regular polygons and arbitrary finite sources on the
+  sphere are supporting comparisons. Jensen’s bounded midpoint theorem
+  and the classical edge lengths of the solids are included as background,
+  and the nine Hesse rays, a known projective 2-design, as a worked example.

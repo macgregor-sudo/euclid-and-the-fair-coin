@@ -98,7 +98,7 @@ instance arcMeasure_nullSingleton (C : GreatCircle) : NullSingletonClass C.arcMe
     exact (Set.mem_singleton_iff.mp hθ.1).trans (Set.mem_singleton_iff.mp hφ.1).symm
   rw [hs.measure_zero volume, smul_eq_mul, mul_zero]
 
-/-- Definition 16. This integral formula determines all continuous observations. -/
+/-- Definition 16. This integral formula gives the mean of every continuous function. -/
 theorem arc_apply (C : GreatCircle) (f : Point → ℝ) (hf : Continuous f) :
     C.arc f = (2 * π)⁻¹ * ∫ θ in (0 : ℝ)..(2 * π), f (C.point θ) := by
   have hp := C.continuous_point.measurable.aemeasurable
@@ -118,7 +118,7 @@ theorem arc_prob_pos (C : GreatCircle) (bs : List Point) : 0 < prob C.arc bs := 
 def turn : (ℝ → ℝ) →ₗ[ℝ] ℝ :=
   (2 * π)⁻¹ • lawOf (volume.restrict (Set.Ioc (0 : ℝ) (2 * π)))
 
-/-- Definition 16. Continuous angular tests are integrated over one complete turn. -/
+/-- Definition 16. Continuous functions of the angle are integrated over one complete turn. -/
 theorem turn_apply (f : ℝ → ℝ) (hf : Continuous f) :
     turn f = (2 * π)⁻¹ * ∫ θ in (0 : ℝ)..(2 * π), f θ := by
   have hi := (hf.intervalIntegrable (μ := volume) 0 (2 * π)).1
@@ -143,13 +143,13 @@ private theorem turn_const (c : ℝ) : turn (fun _ => c) = c := by
   rw [turn_apply _ continuous_const, intervalIntegral.integral_const, sub_zero,
     smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (by positivity : (2 * π : ℝ) ≠ 0), one_mul]
 
-/-- Lemma 19. Pulling back continuous tests to the angular parameter preserves the mean. -/
+/-- Lemma 19. Pulling back continuous functions to the angular parameter preserves the mean. -/
 theorem arc_eq_turn (C : GreatCircle) (f : Point → ℝ) (hf : Continuous f) :
     C.arc f = turn (fun θ => f (C.point θ)) := by
   rw [C.arc_apply f hf]
   exact (turn_apply _ (hf.comp C.continuous_point)).symm
 
-/-- Lemma 19. Pulling back a test along the parametrization of the vertices. -/
+/-- Lemma 19. Pulling back a function along the parametrization of the vertices. -/
 theorem uniform_eq_sample (C : GreatCircle) (n : ℕ) (α : ℝ) (f : Point → ℝ) :
     uniform (C.vertex n α) f = sample n α (fun θ => f (C.point θ)) := by
   rw [uniform_apply, sample_apply, Fintype.card_fin, div_eq_inv_mul]

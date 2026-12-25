@@ -24,6 +24,6 @@ The HTML template and JavaScript in [importGraph](https://github.com/leanprover-
 
 The [README](README.md) and [formalization metadata](formalization.yaml) identify the mathematical sources. The earlier packages of the author are cited for context. No Lean files from those packages are part of this dependency graph.
 
-Lean verification status for version 1.0.0 is given in the [README](README.md#lean-verification-and-licence).
+Lean verification status for version 1.0.1 is given in the [README](README.md#lean-verification-and-licence).
 
 Except for attributed third-party material, all text and code is AI-generated under Robert MacGregor’s direction.

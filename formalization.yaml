@@ -2,18 +2,19 @@ version: v0.4
 project:
   name: "On Euclid, a fair coin, and the five solids"
   description: |-
-    A fair coin chooses an endpoint of a chord of the unit sphere. For a fixed test, suppose the chance of yes averaged over the toss depends only on the midpoint. With axial symmetry and certainty at the two poles, the chance at a point is its fractional reading along the diameter, without any continuity assumption. Across an edge the chance of no is the squared edge length in diameters. These chances decrease in Euclid’s order of construction.
+    A source draws one point of the unit sphere, a pure qubit state, and supplies copies. A test answers yes with chance the point’s height above the pole opposite its own, in diameters. Given the point, tests in fixed directions answer independently, forming a record. The first change is the least length at which some record differs in probability from the uniform source, one more than design strength for equal weights. Exclusion, one-sided unambiguous discrimination, is the least at which some record is impossible only for the finite source.
 
-    A source chooses a point once. Given that point, separate tests on its copies answer independently in directions fixed in advance. For equally likely vertices of a regular n-gon on a great circle, n ≥ 3, the first record whose probability differs from the uniform circle needs n copies. One such record rules out every vertex.
+    Principal results. If permutations preserving scalar products act transitively on equally likely points, agreement with the sphere on all records of length k is equivalent to chance 1/(k+1) that k tests at any one of them all answer yes. Otherwise this chance is larger. For equally likely vertices of the tetrahedron, octahedron, cube, icosahedron and dodecahedron, first change is 3, 4, 4, 6, 6 and exclusion 4, 6, 8, 12, 20. At the first change this chance exceeds 1/(k+1) by 1/36, 1/120, 1/270, 1/2100, 1/6804.
 
-    For N ≥ 3 distinct points of positive weight on the sphere, a record of length at most N − 1 differs in probability from the uniform sphere, while exclusion takes N. For equally likely vertices with transitive symmetry preserving scalar products, agreement on every record of length k is equivalent to probability 1/(k+1) that all k tests at one vertex answer yes. The first change comes at three copies for the tetrahedron, four for the octahedron and cube, and six for the icosahedron and dodecahedron.
+    Supporting comparisons. Equally likely vertices of a regular n-gon, n≥3, against its great circle have both counts n. N≥3 distinct positively weighted points against the sphere have first change at most N−1, not the best known bound, and exclusion N.
 
-    The nine equally likely Hesse rays match a uniform pure qutrit through two copies. Three tests at the defining basis rays all answer yes with probability zero against 1/60.
+    Background. Jensen’s bounded midpoint theorem characterizes the chance of yes. The squared edges of the five solids, compared by Euclid, are 2/3, 1/2, 1/3, (5−√5)/10, (3−√5)/6 in squared diameters.
 
-    The seven comparisons are stated in the README. The library also gives the sharp three-copy probabilities for accepting a uniform pure state while excluding all nine rays, 1/10 for separable effects and 1/5 for joint measurements.
+    Worked example. The nine Hesse rays, built from a basis of ℂ³, a known projective 2-design, agree when equally likely with a uniform pure qutrit through two tests. Three yes answers at one Hesse ray have chance 1/8 against 1/10, and one yes at each basis ray 0 against 1/60.
+
+    No novelty is claimed for any statement.
   authors:
-    - name: "Robert R. MacGregor"
-      orcid: "0009-0003-1734-8054"
+    - "Robert R. MacGregor"  # https://orcid.org/0009-0003-1734-8054
   responsible_maintainers: ["Robert R. MacGregor"]
   license: Apache-2.0
 classification:
@@ -24,17 +25,17 @@ sources:
     title: "On Euclid, a fair coin, and the five solids"
     authors: ["Robert R. MacGregor"]
     relationship: formalizes
-    id: "https://hexagonmath.org/abs/2612.05400v1"
+    id: "https://hexagonmath.org/abs/2612.05400v3"
     location: "Theorems 2.6, 3.4, 5.4, 6.4 and 7.3 and Example 8.3"
-    note: "The two clauses of Theorem 5.4 have separate declarations. The README also gives the continuous numbering of these statements."
+    note: "Version 3 of the paper. In this package Theorems 6.4 and 7.3 are the principal results, Theorem 5.4 gives supporting comparisons, Theorems 2.6 and 3.4 are classical background, and Example 8.3 is a worked example. The two clauses of Theorem 5.4 have separate declarations. The README also gives the running numbers of these statements, which count all numbered statements of the paper in order and are used in the Lean comments."
   - type: book
     title: "The Thirteen Books of Euclid’s Elements"
     authors: ["Euclid"]
     relationship: background
     location: "Translation by T. L. Heath, Cambridge University Press (1908), III.3, III.31, VI.8 and XIII.13–18"
-    note: "The chord construction and the comparison of the five edges."
+    note: "The chord construction, and the comparison of the five edges in the background statement edge_order."
   - type: book
-    title: "On the sphere and cylinder"
+    title: "On the Sphere and Cylinder"
     authors: ["Archimedes"]
     relationship: background
     location: "The Works of Archimedes, edited by T. L. Heath, Cambridge University Press (1897), Book I, Propositions 33 and 42–43"
@@ -45,7 +46,7 @@ sources:
     relationship: background
     id: "https://doi.org/10.1007/BF03187604"
     location: "Definition 5.1 and Examples 5.7–5.8, 5.14–5.16"
-    note: "The classical spherical designs on regular polygons and the five solids."
+    note: "The classical spherical designs on regular polygons and the five solids. Their strengths are one less than the first changes in the statements polygon and five_solids."
   - type: paper
     title: "A derivation of quantum theory from physical requirements"
     authors: ["L. Masanes", "M. P. Müller"]
@@ -58,8 +59,8 @@ sources:
     authors: ["A. Roy", "A. J. Scott"]
     relationship: background
     id: "https://doi.org/10.1063/1.2748617"
-    location: "Theorem 2.3 and equations (2.2)–(2.3), (2.6)–(2.7)"
-    note: "Projective designs and the sum of squares for the excess of a moment."
+    location: "Theorem 2.3 and equations (2.2)–(2.3), (2.5)–(2.7)"
+    note: "The equality criterion for projective designs, a form of the Welch bound, which one_vertex uses at a single vertex. The sum of squares for the excess of a moment. The 2-design property used in the worked example hesse, and in (2.5) a bound on agreement stronger than the one in the statement sphere for N ≥ 5."
   - type: paper
     title: "Induced measures in the space of mixed quantum states"
     authors: ["K. Życzkowski", "H.-J. Sommers"]
@@ -74,64 +75,139 @@ sources:
     id: "https://doi.org/10.1016/j.aop.2015.08.005"
     location: "Equations (2) and (8)"
     note: "The nine Hesse rays in complex dimension three."
+  - type: paper
+    title: "A Kochen–Specker inequality from a SIC"
+    authors: ["I. Bengtsson", "K. Blanchfield", "A. Cabello"]
+    relationship: background
+    id: "https://doi.org/10.1016/j.physleta.2011.12.011"
+    location: "arXiv:1109.6514v2, equations (1) and (4) and the following paragraph"
+    note: "Orthogonality between the Hesse rays and the basis, for the worked example hesse."
+  - type: paper
+    title: "Quantum t-designs: t-wise independence in the quantum world"
+    authors: ["A. Ambainis", "J. Emerson"]
+    relationship: background
+    id: "https://doi.org/10.1109/CCC.2007.26"
+    location: "arXiv:quant-ph/0701126v2, Definition 1 and Theorem 5"
+    note: "Agreement on copies of one state as a design property."
+  - type: paper
+    title: "The Hesse pencil of plane cubic curves"
+    authors: ["M. Artebani", "I. Dolgachev"]
+    relationship: background
+    id: "https://doi.org/10.4171/LEM/55-3-3"
+    location: "Section 2"
+    note: "The cubics vanishing on the nine rays, for Theorem A.1 of the paper."
+  - type: paper
+    title: "Unambiguous discrimination of mixed states"
+    authors: ["T. Rudolph", "R. W. Spekkens", "P. S. Turner"]
+    relationship: background
+    id: "https://doi.org/10.1103/PhysRevA.68.010301"
+    location: "Section III.A"
+    note: "The support condition behind the optimal joint test in Theorem A.1 of the paper."
+  - type: paper
+    title: "Clifford invariants and three-copy quantum tests"
+    authors: ["X. Fan", "Y. Luan"]
+    relationship: background
+    id: "https://arxiv.org/abs/2610.14758v1"
+    location: "Proposition 5.8 and equation (5.12) at n = 1"
+    note: "The uniform mean 1/5 of the optimal joint test in Theorem A.1 of the paper."
+  - type: paper
+    title: "Sur les fonctions convexes et les inégalités entre les valeurs moyennes"
+    authors: ["J. L. W. V. Jensen"]
+    relationship: background
+    id: "https://doi.org/10.1007/BF02418571"
+    location: "Equation (3) and p. 189, note 1"
+    note: "The bounded midpoint theorem, which is the background statement two_chances (Theorem 2.6 of the paper)."
+  - type: paper
+    title: "Constructing high order spherical designs as a union of two of lower order"
+    authors: ["M. Mohammadpour", "S. Waldron"]
+    relationship: background
+    id: "https://arxiv.org/abs/1912.07151v1"
+    location: "(2.3)–(2.5) and (4.13)"
+    note: "The reduction to one vertex for a uniform orbit of a finite unitary group, for Theorem 6.4 of the paper."
+  - type: paper
+    title: "Efficient spherical designs with good geometric properties"
+    authors: ["R. S. Womersley"]
+    relationship: background
+    id: "https://doi.org/10.1007/978-3-319-72456-0_57"
+    location: "Section 2, Example 2, equations (16)–(18) and (21)–(22) of arXiv:1709.01624v1"
+    note: "The excess of a moment as a sum of squares, for the statement one_vertex."
+  - type: paper
+    title: "Condition for unambiguous state discrimination using local operations and classical communication"
+    authors: ["A. Chefles"]
+    relationship: background
+    id: "https://doi.org/10.1103/PhysRevA.69.050307"
+    location: "Equations (1)–(2), the theorem and (11) of arXiv:quant-ph/0302066v4"
+    note: "The criterion for unambiguous discrimination behind the exclusion count, with the uniform source as the only one to be identified."
+  - type: paper
+    title: "Conclusive exclusion of quantum states"
+    authors: ["S. Bandyopadhyay", "R. Jain", "J. Oppenheim", "C. Perry"]
+    relationship: background
+    id: "https://doi.org/10.1103/PhysRevA.89.022336"
+    location: "Sections II and VII.A of arXiv:1306.4683v3"
+    note: "Unambiguous and conclusive exclusion. Here a single record must exclude the entire finite source."
 related_formalizations:
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-09-13-000001-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-09-13-000001&version=1
     relationship: other
     note: "albert-frame-triple-invariants at dd06ef5d423a0e4a5d814d2c221e999b98887ee1, earlier AI-generated work of the author on frames in the split Albert algebra. Cited for context only."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-16-000013-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-16-000013&version=1
     relationship: other
     note: "compact-albert-recognition at 40d3b344180d9ddb78aaa2876873377c1e631515, earlier AI-generated work of the author on frames in the compact Albert algebra. Cited for context only."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-10-29-000034-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-10-29-000034&version=1
     relationship: other
     note: "tight-39-code at 46f01c135aacea9003435e7f1dc99b4a69568e83, earlier AI-generated work of the author on a tight code in the Cayley plane. Cited for context only."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000073-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000073&version=1
     relationship: other
     note: "cartan-cubic-planes at 38a79db212924d3f85f38d86277330d833f8c83f, earlier AI-generated work of the author on orthogonal planes for Cartan cubics. Cited for context only."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-11-27-000005-v2.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-11-27-000005&version=2
     relationship: other
     note: "albert-sequential-measurements at 4bdf2176b66678627869e7e2af8654bfb4d18685, earlier AI-generated work of the author on successive tests of an Albert system. Cited for context only."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-10-000057-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-10-000057&version=1
     relationship: other
     note: "quaternionic-mub-bound at 12f6e508223a02fe465e4fb7f0c8e454daf720f3, earlier AI-generated work of the author on mutually unbiased quaternionic bases. Cited for context only."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-11-000005-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-11-000005&version=1
     relationship: other
     note: "finite-quantum-memory at cfa30b0baf15776a75eb6007e1189391b1891b56, earlier AI-generated work of the author on memory for Jordan measurements. Cited for context only."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-18-000165-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000165&version=1
     relationship: other
     note: "projective-face-lattices at d78acdbe78c750816e90d13c31c9cdddbb366f3d, earlier AI-generated work of the author on the faces of a convex body. Cited for context only."
-  - id: https://data.palomar-registry.org/entries/PALOMAR-2026-12-20-000130-v1.json
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000130&version=1
     relationship: other
     note: "cartan-cubic-rigidity at 1c921b988e92d1661df6d328449ff43a8aab879d, earlier AI-generated work of the author on rigidity of Cartan cubics. Cited for context only."
+  - id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000118&version=1
+    relationship: other
+    note: "entangled-quantum-loops at 81731d98337fcb01dcb1898badad871b6e1f6fcd, earlier AI-generated work of the author on tests of entangled quantum loops. Cited for context only."
 automation:
   methods:
     - method: agent
-      models: ["OpenAI Astra 6.3", "OpenAI Sol 6.2", "Anthropic Claude", "Google Gemini"]
-      tool_setup: "OpenAI models prepared the Lean package and checked it against the manuscript. The paper credits earlier work by Anthropic Claude and review by Google Gemini."
+      models: ["OpenAI Astra 6.3", "OpenAI Sol 6.2"]
+      tool_setup: "Prepared the Lean package and compared it with the manuscript. This comparison was part of the preparation and not an independent review."
+    - method: agent
+      models: ["Claude Fable 5.2", "Claude Opus 5.5", "OpenAI Astra 6.3", "OpenAI Sol 6.2"]
+      tool_setup: "Text and mathematics of the paper. The paper’s AI Statement says that they were prepared with Claude (Fable 5.2, Opus 5.5), GPT (Astra 6.3, Sol 6.2) and Gemini 4 (Carbon)."
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      tool_setup: "Revised comments and documents for this version; no Lean code."
     - method: other
       tool_setup: "Lean 4.36.0, Mathlib and Lake comparator"
-      note: "The comparator checks that solutions have the independently stated types."
+      note: "The program Comparator checks that the statement proved is the one in `Challenge.lean`, that the proof uses only the permitted axioms, and that the Lean kernel accepts it."
 review:
   status: unchecked
+  notes: "Robert R. MacGregor directed the work. No line-by-line human review of the Lean code is claimed. The paper’s AI Statement says of its content, with two named exceptions, that it was generated by AI and has not been understood without AI interpretation."
 status:
-  scope: "Seven statements in EuclidCoin.Challenge are selected for comparison with EuclidCoin.Solution. The counts refer to separate tests on copies of the same draw."
+  scope: "Seven statements in EuclidCoin.Challenge are compared with EuclidCoin.Solution. They concern a finite source of points and the uniform source on its sphere or great circle. The first change is the least number of separate tests at which some record has different probabilities, and exclusion is the least at which some record rules out the finite source. The principal results are one_vertex, which decides from tests at a single vertex whether the sources agree at a given length, and five_solids, which gives both counts and the exact excess for the regular solids. The statements polygon and sphere are supporting comparisons of the two counts. Two statements are classical background, two_chances (Jensen’s bounded midpoint theorem) and edge_order (the edge lengths of the five solids compared by Euclid). The statement hesse is a worked example on a known projective 2-design. The compared statements contain no comparison of separable and joint measurements."
   permitted_axioms: [propext, Quot.sound, Classical.choice]
   challenge_placeholders: "Only the theorem bodies of the independent statement file may use sorry. The solution imports the proof library and the matching definitions."
   main_results:
-    - name: Challenge.EuclidCoin.two_chances
-      comparator_config: comparator.json
-    - name: Challenge.EuclidCoin.edge_order
-      comparator_config: comparator.json
-    - name: Challenge.EuclidCoin.polygon
-      comparator_config: comparator.json
-    - name: Challenge.EuclidCoin.sphere
-      comparator_config: comparator.json
     - name: Challenge.EuclidCoin.one_vertex
       comparator_config: comparator.json
     - name: Challenge.EuclidCoin.five_solids
       comparator_config: comparator.json
-    - name: Challenge.EuclidCoin.hesse
-      comparator_config: comparator.json
   scope_notes:
     - "The sphere has normalized surface area. A great circle has normalized arc length. The Hesse ensemble uses unit representatives of complex rays."
     - "The one-vertex criterion uses transitivity by permutations preserving scalar products. Rotations suffice."
-    - "The appendix result on optimal acceptance rates is proved separately in FairCoin.Qutrit.Three.sharp_rates. The step from adaptive protocols to separable effects is explained in the paper."
+    - "The entries of main_results are the two principal results. The comparator’s configuration also selects polygon, sphere, two_chances, edge_order and hesse. The classical statements two_chances and edge_order are not used in the proofs of one_vertex, five_solids, polygon and sphere. The novelty of the seven statements has not been established, and none is claimed for any of them."
+    - "For one_vertex, Roy and Scott’s Theorem 2.3, a form of the Welch bound, gives the criterion with a mean over two independent vertices, and Mohammadpour and Waldron give the reduction to one vertex for a uniform orbit of a finite unitary group. The statement here uses one vertex, allows reflections, and gives the strict excess at every length at which agreement fails."
+    - "In sphere, the bound d ≤ N−1 is weaker for N ≥ 5 than the one that follows from Roy and Scott, equation (2.5). In sphere and polygon the exclusion count follows because one answer rules out at most one point."
+    - "In hesse, agreement through two tests is the known 2-design property of the Hesse configuration, and the three-test probabilities evaluate two particular records. The statement concerns separate binary tests, not measurements in general."
+    - "The library theorem FairCoin.Qutrit.Three.sharp_rates, for the paper’s appendix, is outside the compared statements. Its interpretation for quantum measurements is proved only in the paper."
+    - "The first public commit, e0b0f0aabc3c775ee225d7fcc45274f7421027ab, has version number 1.0.0 and was written for version 1 of the paper. The comments and prose of version 1.0.1 follow version 3. The Lean code, the comparator’s configuration, the toolchain and the pinned dependencies are the same."

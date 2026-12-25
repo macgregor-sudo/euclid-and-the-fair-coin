@@ -21,7 +21,7 @@ private abbrev DodecaLabel := Fin dodeca.count
 local instance (n : ℕ) : OfNat (Fin dodeca.count) n := inferInstanceAs (OfNat (Fin 20) n)
 local instance (n : ℕ) : OfNat (Fin icosa.count) n := inferInstanceAs (OfNat (Fin 12) n)
 
-/-- The real embedding distinguishes exact quadratic scalars. -/
+/-- The real embedding distinguishes numbers a + b√5 with integer coefficients. -/
 private theorem exactToReal_injective : Function.Injective toReal := by
   unfold toReal
   apply Zsqrtd.lift_injective
@@ -75,7 +75,7 @@ private def neighbors : DodecaLabel → Fin 3 → DodecaLabel :=
     ![0, 6, 13], ![1, 7, 12], ![3, 5, 15], ![2, 4, 14],
     ![0, 7, 17], ![2, 5, 16], ![1, 6, 19], ![3, 4, 18]]
 
-/-- The neighbour table is computed from the raw dot products. -/
+/-- The neighbour table is computed from the raw scalar products. -/
 private theorem neighbors_exact :
     ∀ i j : DodecaLabel, ExactAdjacent i j ↔ ∃ a : Fin 3, neighbors i a = j := by
   decide
@@ -150,7 +150,8 @@ theorem diagonal_length (p : Fin 5 → Fin dodeca.count) (hp : Pentagon p) (a : 
 private def baseFace : Fin 3 → Fin 5 → DodecaLabel :=
   ![![0, 8, 5, 17, 16], ![0, 12, 6, 9, 8], ![0, 16, 7, 13, 12]]
 
-/-- Raw icosahedral labels supply outward normals to the three base faces. -/
+/-- Raw icosahedral labels supply outward normals to the three faces at the
+vertex labelled zero. -/
 private def faceNormal : Fin 3 → Fin icosa.count := ![0, 4, 8]
 
 /-- The supporting normal reaches exactly four distinct scalar product levels. -/
@@ -311,7 +312,8 @@ private theorem baseEnds_exact : ∀ i : DodecaLabel,
     (∃ a, baseEnds a = i) ↔ exactDot (exactRaw dodeca i) (exactRaw dodeca 0) = ⟨4, 0⟩ := by
   decide
 
-/-- The first diagonal of one base face belongs to that face alone. -/
+/-- Among the three faces at the vertex labelled zero, the first diagonal of each
+belongs to that face alone. -/
 private theorem baseFace_key : ∀ a b : Fin 3,
     (∃ j : Fin 5, baseFace b j = baseFace a 2) → a = b := by
   decide

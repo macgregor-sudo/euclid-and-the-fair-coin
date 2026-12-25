@@ -49,7 +49,7 @@ theorem dot_smul_right (r : ℝ) (x y : Vec) : dot x (r • y) = r * dot x y := 
 theorem foot_sub_perp (x : Vec) (b : Point) : dot (x - foot x b) b.val = 0 := by
   rw [dot_sub_left, foot, dot_smul_left, b.property, mul_one, sub_self]
 
-/-- A dot product with itself vanishes only at the origin. -/
+/-- The scalar product of a vector with itself vanishes only at the origin. -/
 private theorem dot_self_eq_zero {x : Vec} : dot x x = 0 ↔ x = 0 := by
   simpa [dotProduct, Fin.sum_univ_three, dot] using (dotProduct_self_eq_zero (v := x))
 
@@ -245,7 +245,7 @@ theorem horizontal_chord (x y b : Point) :
     exact hxy (Subtype.ext (sub_eq_zero.mp hv))
 
 /-- Lemma 5. Equal chances at the two horizontal ends give the midpoint equation.
-The argument needs only the equal-midpoint postulate once the profile is given. -/
+The argument needs only the equal-midpoint postulate once the function f is given. -/
 theorem midpoint_chance (b : Point) (f : ℝ → ℝ) (hc : FairChords b f)
     (s t : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) 1) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     f ((s + t) / 2) = (f s + f t) / 2 := by
@@ -256,7 +256,8 @@ theorem midpoint_chance (b : Point) (f : ℝ → ℝ) (hc : FairChords b f)
   rw [hcr, hdr, hx, hy] at h
   linarith
 
-/-- Theorem 6. For each pole the identity is the unique profile on the scale. -/
+/-- Theorem 6, Jensen's bounded midpoint theorem on the diameter. For each pole the
+identity is the only function f on the scale that satisfies the two postulates. -/
 theorem test_iff (b : Point) (f : ℝ → ℝ) :
     IsTest f ∧ FairChords b f ↔ Set.EqOn f id (Set.Icc 0 1) := by
   constructor

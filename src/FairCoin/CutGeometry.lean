@@ -3,10 +3,10 @@ module
 public import FairCoin.Cuts
 
 /-!
-# Geometry of the two-cut law
+# Geometry of the distribution of the three parts made by two uniform cuts
 
 The first and last intervals determine the middle one. Their joint upper tails
-are square areas, and the linear plot takes the barycentric triangle to the
+are square areas, and the linear map `plot` takes the barycentric triangle to the
 equilateral triangle with a constant area scale.
 -/
 
